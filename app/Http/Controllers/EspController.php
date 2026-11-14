@@ -3,11 +3,12 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 
 class EspController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): JsonResponse
     {
         $data = $request->all();
 
@@ -17,7 +18,8 @@ class EspController extends Controller
             'success' => true,
             'message' => 'Data received successfully',
             'data' => $data,
-            'received_at' => now()->toDateTimeString(),
-        ], 200);
+            'received_at' => now()->toDateTimeString()
+        ]);
     }
 }
+
