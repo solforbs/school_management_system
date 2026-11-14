@@ -9,7 +9,6 @@ class EspController extends Controller
 {
     public function index(Request $request)
     {
-
         $data = $request->all();
 
         Log::info('ESP32 Data Received', $data);
@@ -18,8 +17,7 @@ class EspController extends Controller
             'success' => true,
             'message' => 'Data received successfully',
             'data' => $data,
-            'received_at' => now()->toDateTimeString()
-
-        ]);
+            'received_at' => now()->toDateTimeString(),
+        ], 200);
     }
 }
