@@ -6,6 +6,7 @@ use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DemoAccessController;
 use App\Http\Controllers\DevicesController;
+use App\Http\Controllers\EspController;
 use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\ModuleController;
@@ -181,5 +182,5 @@ if (app()->environment('local')) {
         ]);
     })->name('seed.greenvalley');
 }
-
+Route::post('/esp32/data', [EspController::class, 'index'])->name('esp.index');
 require __DIR__.'/settings.php';

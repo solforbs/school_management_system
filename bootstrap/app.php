@@ -29,7 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // fatal against an integer column (e.g. classes.curriculum_id).
         $middleware->append([EnsureAccountIsActive::class, EnsureInstitutionApproved::class, EnsureInstitutionHasPaid::class]);
         $middleware->web(append: [SetInstitutionLocale::class]);
-        $middleware->validateCsrfTokens(except: ['billing/webhook']);
+        $middleware->validateCsrfTokens(except: ['billing/webhook','esp32/data']);
 
         // Sanctum doesn't register this alias itself. The Tether sync
         // routes use it so a device token, if it leaks, is confined to
