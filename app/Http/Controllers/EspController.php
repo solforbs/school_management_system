@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class EspController extends Controller
@@ -18,8 +18,7 @@ class EspController extends Controller
             'success' => true,
             'message' => 'Data received successfully',
             'data' => $data,
-            'received_at' => now()->toDateTimeString()
-        ]);
+            'received_at' => now()->toDateTimeString(),
+        ], 200);
     }
 }
-
